@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Electricity Bill Calc</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_calculate">Calculate &amp; Save</string>
+    <string name="btn_saved_bills">Saved Bills</string>
+    <string name="btn_about">About</string>
+    <string name="btn_exit">Exit</string>
+    <string name="btn_update_bill">Update Bill</string>
+    <string name="btn_delete_bill">Delete Bill</string>
+
+    <string name="notice_main">Notice: Enter usage between 1 and 1000 kWh and rebate between 0% and 5%. Block rates apply automatically (21.8 sen, 33.4 sen, 51.6 sen, and 54.6 sen/kWh).</string>
+    <string name="copyright_notice">© 2026 NUR AFIDATUL AKMA BT AHMAD FITRI. All rights reserved.</string>
+    <string name="app_instructions">1. Tap Calculate &amp; Save on the dashboard.\n2. Choose a month (Jan &#8211; Dec), enter electricity units used (1 &#8211; 1000 kWh), and select rebate percentage (0% &#8211; 5%).\n3. View Total Charges and Final Cost after Rebate directly on the same page; data is saved automatically to local SQLite database.\n4. Tap Saved Bills to view Month and Final Cost in a ListView, or tap any record to view full details, edit, or delete.</string>
+
+    <!-- Calculator & Detail Labels -->
+    <string name="label_month">Month</string>
+    <string name="label_month_range">Month (Jan &#8211; Dec)</string>
+    <string name="desc_select_month">Select Month</string>
+    <string name="label_units">Electricity Unit Used (1 &#8211; 1000 kWh)</string>
+    <string name="hint_units">Enter units (1 &#8211; 1000)</string>
+    <string name="label_rebate_initial">Rebate Percentage: 0%%</string>
+    <string name="label_rebate_format">Rebate Percentage: %d%%</string>
+    <string name="label_rebate_range">Rebate Percentage (0 &#8211; 5)</string>
+    <string name="hint_rebate">Enter rebate (0 &#8211; 5)</string>
+    <string name="total_charges_initial">Total Charges: RM 0.00</string>
+    <string name="total_charges_format">Total Charges: RM %.2f</string>
+    <string name="final_cost_rebate_initial">Final Cost after Rebate: RM 0.00</string>
+    <string name="final_cost_rebate_format">Final Cost after Rebate: RM %.2f</string>
+    <string name="final_cost_initial">Final Cost: RM 0.00</string>
+    <string name="final_cost_format">Final Cost: RM %.2f</string>
+
+    <!-- History & About -->
+    <string name="saved_bills_header">Saved Bills (Month &amp; Final Cost)</string>
+    <string name="desc_student_photo">Student Photo</string>
+    <string name="student_info">Name: NUR AFIDATUL AKMA BT AHMAD FITRI\nStudent ID: 2023260728\nCourse: ICT602 MOBILE TECHNOLOGY</string>
+    <string name="github_url_value">https://github.com/2023260728/ElectricityBillCalc.git</string>
+    <string name="github_link_format">App Website / GitHub: %1$s</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ElectricityBillCalc" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/slate_blue</item>
+        <item name="colorPrimaryVariant">@color/slate_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/bulb_amber</item>
+        <item name="colorOnSecondary">@color/text_dark</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+    </style>
+</resources>
