@@ -45,22 +45,30 @@ public class CalculatorActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
 
         ArrayAdapter<String> monthAdapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, months);
+                this,
+                android.R.layout.simple_spinner_item,
+                months
+        );
         monthAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerMonth.setAdapter(monthAdapter);
 
         seekBarRebate.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                tvRebateLabel.setText(String.format(Locale.US,
-                        getString(R.string.label_rebate_format), progress));
+                tvRebateLabel.setText(String.format(
+                        Locale.US,
+                        getString(R.string.label_rebate_format),
+                        progress
+                ));
             }
 
             @Override
-            public void onStartTrackingTouch(SeekBar seekBar) { }
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
 
             @Override
-            public void onStopTrackingTouch(SeekBar seekBar) { }
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
         });
 
         btnComputeSave.setOnClickListener(v -> calculateAndSave());
@@ -90,21 +98,41 @@ public class CalculatorActivity extends AppCompatActivity {
         }
 
         String selectedMonth = (String) spinnerMonth.getSelectedItem();
-        int rebate = seekBarRebate.getProgress();
+        BillDatabaseHelper.BillRecord existing = dbHelper.getBillByMonth(selectedMonth);
+        double combinedUnits = (existing != null) ? (existing.units + units) : units;
 
-        double totalCharges = BillCalculator.calculateTotalCharges(units);
+        if (combinedUnits > 1000.0) {
+            etUnits.setError("Combined monthly units cannot exceed 1000 kWh");
+            etUnits.requestFocus();
+            return;
+        }
+
+        int rebate = seekBarRebate.getProgress();
+        double totalCharges = BillCalculator.calculateTotalCharges(combinedUnits);
         double finalCost = BillCalculator.calculateFinalCost(totalCharges, rebate);
 
-        tvTotalCharges.setText(String.format(Locale.US,
-                getString(R.string.total_charges_format), totalCharges));
-        tvFinalCost.setText(String.format(Locale.US,
-                getString(R.string.final_cost_rebate_format), finalCost));
+        tvTotalCharges.setText(String.format(
+                Locale.US,
+                getString(R.string.total_charges_format),
+                totalCharges
+        ));
+        tvFinalCost.setText(String.format(
+                Locale.US,
+                getString(R.string.final_cost_rebate_format),
+                finalCost
+        ));
 
-        long rowId = dbHelper.insertBill(selectedMonth, units, rebate, totalCharges, finalCost);
-        if (rowId != -1) {
-            Toast.makeText(this, "Saved bill for " + selectedMonth, Toast.LENGTH_SHORT).show();
-        } else {
-            Toast.makeText(this, "Error saving bill", Toast.LENGTH_SHORT).show();
-        }
+        dbHelper.saveOrCombineMonthlyBill(
+                selectedMonth,
+                combinedUnits,
+                rebate,
+                totalCharges,
+                finalCost
+        );
+        Toast.makeText(
+                this,
+                (existing != null ? "Updated combined bill for " : "Saved bill for ") + selectedMonth,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 }
