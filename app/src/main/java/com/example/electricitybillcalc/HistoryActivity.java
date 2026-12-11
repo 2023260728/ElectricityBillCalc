@@ -24,6 +24,7 @@ public class HistoryActivity extends AppCompatActivity {
         setContentView(R.layout.activity_history);
 
         dbHelper = new BillDatabaseHelper(this);
+
         Button btnBack = findViewById(R.id.btnBackHistory);
         listViewBills = findViewById(R.id.listViewBills);
 
@@ -46,13 +47,14 @@ public class HistoryActivity extends AppCompatActivity {
     private void loadBills() {
         billsList = dbHelper.getAllBills();
         List<String> items = new ArrayList<>();
-
         for (BillDatabaseHelper.BillRecord bill : billsList) {
             items.add(String.format(Locale.US, "%s  -  RM %.2f", bill.month, bill.finalCost));
         }
-
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_list_item_1, items);
+                this,
+                android.R.layout.simple_list_item_1,
+                items
+        );
         listViewBills.setAdapter(adapter);
     }
 }
